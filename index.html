@@ -21,7 +21,7 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td
 @media(max-width:700px){header{padding:15px}.brand img{width:50px;height:50px}.stats{width:100%;justify-content:space-between;border-top:1px solid #ffffff25;padding-top:12px}.stats>div{min-width:0}nav{padding-left:8px;padding-right:8px}nav button{padding:10px 13px}main{padding:12px}.card{border-radius:12px}.row>*{min-width:0}table{display:block;overflow-x:auto;white-space:nowrap}#profModal .grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.brand-copy p{font-size:10px}.stats{gap:8px}.stats b{font-size:20px}#profModal .grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.stage.spin{animation:glow .45s ease-in-out infinite alternate}@keyframes glow{from{box-shadow:0 0 0 0 rgba(224,165,38,0)}to{box-shadow:0 0 34px 5px rgba(224,165,38,.48)}}.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.9);opacity:.3}to{transform:none;opacity:1}}}
-@media print{body>*:not(#printArea){display:none!important}#printArea{display:flex!important;flex-wrap:wrap;gap:3mm;padding:0}#printArea img{width:86mm;height:54mm;border:1px dashed #999;break-inside:avoid}@page{margin:10mm}}
+@media print{html,body{background:#fff!important}body>*:not(#printArea){display:none!important}#printArea{display:flex!important;flex-wrap:wrap;gap:3mm;padding:0}#printArea img{width:56mm;height:84mm;border:1px dashed #999;break-inside:avoid}@page{size:portrait;margin:8mm}}
 .dgrid{display:grid;grid-template-columns:minmax(280px,540px) 1fr;gap:22px;align-items:start}
 @media(max-width:860px){.dgrid{grid-template-columns:1fr}}
 #wheel{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
@@ -115,6 +115,7 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td
       <div style="flex:1;min-width:220px"><label for="pq">Search name, batch or ID</label><input type="search" id="pq" placeholder="e.g. 1990, or a name"></div>
       <button class="b" id="pPrint">Print cards for these results</button>
       <button class="b gold" id="pQrZip">Download QR codes (ZIP) for these results</button>
+      <button class="b gold" id="pIdZip">Download ID cards (ZIP) for these results</button>
     </div>
     <div class="msg" id="pCount" style="color:var(--mute)"></div>
     <div id="pList" style="margin-top:6px"></div>
@@ -1756,6 +1757,25 @@ $('pQrZip').onclick=async()=>{const l=findPeople($('pq').value,'all');
     if(i%20===19)await new Promise(r=>setTimeout(r))}
   const a=document.createElement('a');a.href=URL.createObjectURL(makeZip(files));a.download='Alumni_QR_Codes.zip';a.click();
   btn.disabled=false;btn.textContent=old};
+$('pIdZip').onclick=async()=>{const l=findPeople($('pq').value,'all');
+  if(!l.length){alert('No alumni to export.');return}
+  const PART=window.ID_ZIP_PART||250,parts=Math.ceil(l.length/PART);
+  if(parts>1&&!confirm('That is '+l.length+' ID cards. They will download as '+parts+' ZIP files of up to '+PART+' cards each. Your browser may ask to allow multiple downloads. Keep this tab open until it finishes. Continue?'))return;
+  const btn=$('pIdZip'),old=btn.textContent;btn.disabled=true;$('pQrZip').disabled=true;$('pPrint').disabled=true;
+  try{
+    for(let pt=0;pt<parts;pt++){const chunk=l.slice(pt*PART,(pt+1)*PART),used=new Set(),files=[];
+      for(let i=0;i<chunk.length;i++){const p=chunk[i];btn.textContent='Making ID '+(pt*PART+i+1)+' of '+l.length+'...';
+        const cv=await drawCard(p);
+        const data=await new Promise(res=>cv.toBlob(b=>b.arrayBuffer().then(a=>res(new Uint8Array(a))),'image/jpeg',.92));
+        let base=(p.id+' - '+disp(p.name)).replace(/[^\p{L}\p{N} ._-]+/gu,'').replace(/\s+/g,' ').trim().slice(0,90);
+        let nm=base+'.jpg',k=2;while(used.has(nm.toLowerCase()))nm=base+' ('+k++ +').jpg';used.add(nm.toLowerCase());
+        files.push({name:nm,data});
+        if(i%10===9)await new Promise(r=>setTimeout(r))}
+      const url=URL.createObjectURL(makeZip(files)),a=document.createElement('a');a.href=url;
+      a.download=parts>1?'Alumni_ID_Cards_part'+(pt+1)+'_of_'+parts+'.zip':'Alumni_ID_Cards.zip';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),120000);await new Promise(r=>setTimeout(r,700))}
+  }catch(e){alert('The ID card ZIP could not be finished: '+(e&&e.message||e))}
+  btn.disabled=false;$('pQrZip').disabled=false;$('pPrint').disabled=false;btn.textContent=old};
 $('pPrint').onclick=async()=>{const l=findPeople($('pq').value,'all');
   if(!l.length)return;if(l.length>300){alert('That is '+l.length+' cards. Narrow the search to 300 or fewer, for example by typing a batch year.');return}
   if(!confirm('Print '+l.length+' ID card'+(l.length>1?'s':'')+'?'))return;await printCards(l)};
