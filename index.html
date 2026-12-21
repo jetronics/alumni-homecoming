@@ -21,13 +21,13 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td
 @media(max-width:700px){header{padding:15px}.brand img{width:50px;height:50px}.stats{width:100%;justify-content:space-between;border-top:1px solid #ffffff25;padding-top:12px}.stats>div{min-width:0}nav{padding-left:8px;padding-right:8px}nav button{padding:10px 13px}main{padding:12px}.card{border-radius:12px}.row>*{min-width:0}table{display:block;overflow-x:auto;white-space:nowrap}#profModal .grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.brand-copy p{font-size:10px}.stats{gap:8px}.stats b{font-size:20px}#profModal .grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.stage.spin{animation:glow .45s ease-in-out infinite alternate}@keyframes glow{from{box-shadow:0 0 0 0 rgba(224,165,38,0)}to{box-shadow:0 0 34px 5px rgba(224,165,38,.48)}}.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.9);opacity:.3}to{transform:none;opacity:1}}}
-@media print{html,body{background:#fff!important}body>*:not(#printArea){display:none!important}#printArea{display:flex!important;flex-wrap:wrap;gap:3mm;padding:0}#printArea img{width:56mm;height:84mm;border:1px dashed #999;break-inside:avoid}@page{size:portrait;margin:8mm}}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:flex!important;flex-wrap:wrap;gap:3mm;padding:0}#printArea img{width:86mm;height:54mm;border:1px dashed #999;break-inside:avoid}@page{margin:10mm}}
 .dgrid{display:grid;grid-template-columns:minmax(280px,540px) 1fr;gap:22px;align-items:start}
 @media(max-width:860px){.dgrid{grid-template-columns:1fr}}
 #wheel{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
 .who2{font:700 clamp(26px,4vw,40px)/1.1 Georgia,serif;color:var(--navy);margin-bottom:2px}
 #dRes{font-size:21px}
-.lockmsg{background:#fff4e0;border:1px solid #f0cf8e;color:#7a5200;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}[data-gate].locked>*:not(.lockmsg){opacity:.45;pointer-events:none;user-select:none}.devrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.devrow .nm{font-weight:700;min-width:150px}.devrow label{display:inline-flex;gap:5px;align-items:center;margin:0;font-weight:600;color:var(--ink)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#98a2b3}.dot.on{background:#16734b}.badge{display:inline-block;background:var(--gold2);color:#5b4300;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px}</style>
+.lockmsg{background:#fff4e0;border:1px solid #f0cf8e;color:#7a5200;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}[data-gate].locked>*:not(.lockmsg){opacity:.45;pointer-events:none;user-select:none}.devrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.devrow .nm{font-weight:700;min-width:150px}.devrow label{display:inline-flex;gap:5px;align-items:center;margin:0;font-weight:600;color:var(--ink)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#98a2b3}.dot.on{background:#16734b}.badge{display:inline-block;background:var(--gold2);color:#5b4300;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 10px}.chip{background:#fff;color:var(--navy);border-radius:999px;padding:5px 13px;font-weight:700;font-size:13px;box-shadow:0 2px 6px #0002}.chip small{color:var(--mute);font-weight:600;margin-left:6px}.dupg{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}.dupg table{margin:6px 0}.dupg td{padding:5px 8px}</style>
 </head>
 <body>
 <header>
@@ -108,6 +108,18 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td
 </section>
 
 <section id="prf">
+  <div class="card" id="dupCard">
+    <details id="dupBox">
+      <summary style="cursor:pointer;font-weight:700;color:var(--navy);font-size:16px">Same person in more than one list? Combine their profiles</summary>
+      <p style="margin:10px 0 12px;color:var(--mute);font-size:13px">Someone who finished elementary, high school and college may appear once for each list. Here, people with the same name are grouped so you can combine them into <b>one profile with one ID and one QR code</b> that shows every level they finished. Check the matches carefully: two different people can share a name.</p>
+      <div class="row">
+        <div style="flex:1;min-width:200px"><label for="dupQ">Search a name</label><input type="search" id="dupQ" placeholder="optional"></div>
+        <div><label for="dupF">Show</label><select id="dupF"><option value="x">Different levels (likely the same person)</option><option value="s">Same level (could be duplicates)</option></select></div>
+      </div>
+      <div class="msg" id="dupCount" style="color:var(--mute)"></div>
+      <div id="dupList"></div>
+    </details>
+  </div>
   <div class="card">
     <h2>Alumni profiles and digital IDs</h2>
     <p style="margin:0 0 12px;color:var(--mute)">Every alumnus has a profile with an ID number and a QR code. Open a profile to edit details, add a photo, download the ID card as an image to send, or print it. Search by name or batch.</p>
@@ -115,7 +127,6 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td
       <div style="flex:1;min-width:220px"><label for="pq">Search name, batch or ID</label><input type="search" id="pq" placeholder="e.g. 1990, or a name"></div>
       <button class="b" id="pPrint">Print cards for these results</button>
       <button class="b gold" id="pQrZip">Download QR codes (ZIP) for these results</button>
-      <button class="b gold" id="pIdZip">Download ID cards (ZIP) for these results</button>
     </div>
     <div class="msg" id="pCount" style="color:var(--mute)"></div>
     <div id="pList" style="margin-top:6px"></div>
@@ -281,6 +292,7 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td
   <h2 id="pfTitle" style="color:#fff;margin:6px 0 0">Digital ID</h2>
   <canvas id="pfCard"></canvas>
   <div id="pfStat" style="color:#cfd6e6"></div>
+  <div id="pfLevels"></div>
   <div class="grid" style="max-width:660px;width:100%;text-align:left">
     <div><label style="color:#cfd6e6" for="pfName">Name (LAST, FIRST M.)</label><input type="text" id="pfName"></div>
     <div><label style="color:#cfd6e6" for="pfBatch">Batch / year</label><input type="text" id="pfBatch"></div>
@@ -340,12 +352,12 @@ const fmt=t=>new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('dataMsg').textContent='Could not save in this browser. Download a backup now.';$('dataMsg').className='msg err';if(!window._w){window._w=1;alert('Could not save to this browser. Photos take up space, so download a backup now from the Data tab.')}}render()}
 let KS=null,NN=0;
 const pk=p=>[p.name,p.batch,p.course,p.contact].map(v=>String(v||'').trim().toLowerCase()).join('|');
-function ensureIdx(){if(!KS||KS.s!==S||KS.n!==S.people.length){KS=new Set(S.people.map(pk));KS.s=S;KS.n=S.people.length;NN=S.people.reduce((m,q)=>Math.max(m,parseInt(String(q.id).split('-')[1])||0),0)}}
+function ensureIdx(){if(!KS||KS.s!==S||KS.n!==S.people.length){KS=new Set(S.people.flatMap(q=>q.was?[pk(q),...q.was.split('\n')]:[pk(q)]));KS.s=S;KS.n=S.people.length;NN=S.people.reduce((m,q)=>Math.max(m,parseInt(String(q.id).split('-')[1])||0),0)}}
 function note(el,text,err){el.textContent=text;el.className='msg'+(err?' err':'')}
 function addPerson(o,checkIn){
   const name=(o.name||'').trim();if(!name)return null;ensureIdx();
   const p={id:(o.guest?'GT-':'AH-')+String(NN+1).padStart(4,'0'),name,remote:!!(o.guest&&o.remote),ticket:String(o.ticket||'').trim(),batch:o.guest?'Guest':String(o.batch||'').trim(),course:o.guest?'Non-alumni':(o.course||'').trim(),contact:(o.contact||'').trim(),checkedIn:checkIn?Date.now():null,won:false};
-  const k=pk(p);if(KS.has(k))return {dup:S.people.find(q=>pk(q)===k)};
+  const k=pk(p);if(KS.has(k))return {dup:S.people.find(q=>pk(q)===k||(q.was&&q.was.split('\n').includes(k)))};
   KS.add(k);KS.n++;NN++;S.people.push(p);return {p};
 }
 /* QR encoder: QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license (http://www.opensource.org/licenses/mit-license.php). QR Code is a registered trademark of DENSO WAVE INCORPORATED. */
@@ -1699,11 +1711,11 @@ function dlCanvas(cv,name){cv.toBlob(b=>{const a=document.createElement('a');a.h
 async function openProfile(id){pfP=S.people.find(x=>x.id===id);if(!pfP)return;
   $('pfTitle').textContent='Digital ID: '+disp(pfP.name);
   [['Name','name'],['Batch','batch'],['Course','course'],['Contact','contact']].forEach(([f,k])=>$('pf'+f).value=pfP[k]||'');
-  $('pfMsg').textContent='';$('profModal').style.display='flex';pfStat();await drawCard(pfP,$('pfCard'))}
+  $('pfMsg').textContent='';$('profModal').style.display='flex';pfStat();pfLv();await drawCard(pfP,$('pfCard'))}
 function pfStat(){$('pfStat').textContent=pfP.remote&&!pfP.checkedIn?'Ticket only: not attending, entered in the raffle'+(pfP.won?' (raffle winner)':''):pfP.checkedIn?'Checked in at '+fmt(pfP.checkedIn)+(pfP.won?' (raffle winner)':''):'Not checked in yet'}
 $('pfSave').onclick=async()=>{const nm=$('pfName').value.trim();if(!nm){$('pfMsg').textContent='Name cannot be blank.';return}
   pfP.name=nm;pfP.batch=$('pfBatch').value.trim();pfP.course=$('pfCourse').value.trim();pfP.contact=$('pfContact').value.trim();
-  KS=null;SC=null;save();$('pfTitle').textContent='Digital ID: '+disp(pfP.name);$('pfMsg').textContent='Saved.';await drawCard(pfP,$('pfCard'))};
+  KS=null;SC=null;save();pfLv();$('pfTitle').textContent='Digital ID: '+disp(pfP.name);$('pfMsg').textContent='Saved.';await drawCard(pfP,$('pfCard'))};
 $('pfPhoto').onclick=()=>{if(!pfP)return;const p=pfP;openCam('Profile photo: '+disp(p.name),async u=>{p.photo=u;save();if(pfP===p)await drawCard(p,$('pfCard'))})};
 $('pfPng').onclick=()=>{if(pfP)dlCanvas($('pfCard'),'ID-'+pfP.id+'.png')};
 $('pfPrint').onclick=()=>{if(pfP)printCards([pfP])};
@@ -1757,25 +1769,6 @@ $('pQrZip').onclick=async()=>{const l=findPeople($('pq').value,'all');
     if(i%20===19)await new Promise(r=>setTimeout(r))}
   const a=document.createElement('a');a.href=URL.createObjectURL(makeZip(files));a.download='Alumni_QR_Codes.zip';a.click();
   btn.disabled=false;btn.textContent=old};
-$('pIdZip').onclick=async()=>{const l=findPeople($('pq').value,'all');
-  if(!l.length){alert('No alumni to export.');return}
-  const PART=window.ID_ZIP_PART||250,parts=Math.ceil(l.length/PART);
-  if(parts>1&&!confirm('That is '+l.length+' ID cards. They will download as '+parts+' ZIP files of up to '+PART+' cards each. Your browser may ask to allow multiple downloads. Keep this tab open until it finishes. Continue?'))return;
-  const btn=$('pIdZip'),old=btn.textContent;btn.disabled=true;$('pQrZip').disabled=true;$('pPrint').disabled=true;
-  try{
-    for(let pt=0;pt<parts;pt++){const chunk=l.slice(pt*PART,(pt+1)*PART),used=new Set(),files=[];
-      for(let i=0;i<chunk.length;i++){const p=chunk[i];btn.textContent='Making ID '+(pt*PART+i+1)+' of '+l.length+'...';
-        const cv=await drawCard(p);
-        const data=await new Promise(res=>cv.toBlob(b=>b.arrayBuffer().then(a=>res(new Uint8Array(a))),'image/jpeg',.92));
-        let base=(p.id+' - '+disp(p.name)).replace(/[^\p{L}\p{N} ._-]+/gu,'').replace(/\s+/g,' ').trim().slice(0,90);
-        let nm=base+'.jpg',k=2;while(used.has(nm.toLowerCase()))nm=base+' ('+k++ +').jpg';used.add(nm.toLowerCase());
-        files.push({name:nm,data});
-        if(i%10===9)await new Promise(r=>setTimeout(r))}
-      const url=URL.createObjectURL(makeZip(files)),a=document.createElement('a');a.href=url;
-      a.download=parts>1?'Alumni_ID_Cards_part'+(pt+1)+'_of_'+parts+'.zip':'Alumni_ID_Cards.zip';a.click();
-      setTimeout(()=>URL.revokeObjectURL(url),120000);await new Promise(r=>setTimeout(r,700))}
-  }catch(e){alert('The ID card ZIP could not be finished: '+(e&&e.message||e))}
-  btn.disabled=false;$('pQrZip').disabled=false;$('pPrint').disabled=false;btn.textContent=old};
 $('pPrint').onclick=async()=>{const l=findPeople($('pq').value,'all');
   if(!l.length)return;if(l.length>300){alert('That is '+l.length+' cards. Narrow the search to 300 or fewer, for example by typing a batch year.');return}
   if(!confirm('Print '+l.length+' ID card'+(l.length>1?'s':'')+'?'))return;await printCards(l)};
@@ -1792,7 +1785,7 @@ function doCheckIn(p){
 function toggleIn(id){const p=S.people.find(x=>x.id===id);if(!p)return;
   if(p.checkedIn){if(p.won){alert(p.name+' already won a prize and cannot be un-checked.');return}p.checkedIn=null;$('ciBanner').className='ban';save()}else doCheckIn(p)}
 $('q').onkeydown=e=>{if(e.key!=='Enter')return;const v=$('q').value.trim();
-  const byId=/^[A-Za-z]{2}-\d+$/.test(v)&&S.people.find(x=>x.id.toLowerCase()===v.toLowerCase());
+  const byId=/^[A-Za-z]{2}-\d+$/.test(v)&&findById(v);
   const l=byId?[byId]:matches();
   if(l.length===1){doCheckIn(l[0]);$('q').value='';shown=50;renderChk();$('q').focus()}
   else if(v&&!l.length)flash('bad','No match for &ldquo;'+esc(v)+'&rdquo;.');
@@ -1932,7 +1925,7 @@ $('dlDoor').onclick=()=>{const d=door();if(!d.log.length){note($('dpMsg'),'No sp
 $('dFind').onclick=e=>{const id=e.target.dataset.dsel;if(id)selectPerson(id)};
 $('dq').oninput=renderFind;
 $('dq').onkeydown=e=>{if(e.key!=='Enter')return;const v=$('dq').value.trim();
-  const byId=/^[A-Za-z]{2}-\d+$/.test(v)&&S.people.find(x=>x.id.toLowerCase()===v.toLowerCase());
+  const byId=/^[A-Za-z]{2}-\d+$/.test(v)&&findById(v);
   const l=byId?[byId]:findPeople(v,'all');if(l.length===1){selectPerson(l[0].id);$('dq').value='';renderFind()}};
 $('dNext').onclick=()=>{const w=S.people.filter(p=>p.checkedIn&&!p.spun).sort((a,b)=>a.checkedIn-b.checkedIn)[0];
   if(w){$('dq').value='';selectPerson(w.id)}else{dSel=null;showSel();$('dRes').className='ban warn';$('dRes').textContent='No one is waiting to spin right now.'}};
@@ -2350,13 +2343,16 @@ function SyncCore(env){
     if(q.t==='title'){env.cfg().title=v==null?'':String(v);return}
     if(q.t==='chance'){if(v!=null)env.door().chance=v;return}
     if(q.t==='host'){if(v==null)delete SS().hostId;else SS().hostId=String(v);return}
-    const arr=q.sp.arr();let o=ctx.by.get(q.obj)||arr.find(x=>x&&String(x[q.sp.kf])===q.key);
-    if(!o){if(v===undefined)return;o={};o[q.sp.kf]=q.key;arr.push(o)}
+    const arr=q.sp.arr();ctx.ix=ctx.ix||new Map();let ix=ctx.ix.get(q.sp.n);
+    if(!ix){ix=new Map();for(const x of arr)if(x)ix.set(String(x[q.sp.kf]),x);ctx.ix.set(q.sp.n,ix)}
+    let o=ctx.by.get(q.obj)||ix.get(q.key);
+    if(!o){if(v===undefined)return;o={};o[q.sp.kf]=q.key;arr.push(o);ix.set(q.key,o)}
     ctx.by.set(q.obj,o)
     if(q.field!=='~o'){if(v===undefined)delete o[q.field];else o[q.field]=unleaf(v)}
     ctx.objs.set(q.obj,q);ctx.specs.add(q.sp)}
   function finish(ctx,keep){
-    if(!keep)for(const [ob,q] of ctx.objs){if(cnt.get(ob))continue;const arr=q.sp.arr(),o=ctx.by.get(ob),i=o?arr.indexOf(o):arr.findIndex(x=>x&&String(x[q.sp.kf])===q.key);if(i>=0)arr.splice(i,1)}
+    if(!keep){const rm=new Map();for(const [ob,q] of ctx.objs){if(cnt.get(ob))continue;const o=ctx.by.get(ob);if(!o)continue;(rm.get(q.sp)||rm.set(q.sp,new Set()).get(q.sp)).add(o)}
+      for(const [sp,set] of rm){const arr=sp.arr();let w=0;for(let r=0;r<arr.length;r++){if(!set.has(arr[r]))arr[w++]=arr[r]}arr.length=w}}
     for(const sp of ctx.specs){const arr=sp.arr();
       if(sp.ord&&!keep)arr.sort((a,b)=>{const g=x=>{const v=R.get(sp.n+'/'+enc(x[sp.kf])+'/~o');return typeof v==='number'?v:1e12};return g(a)-g(b)});
       else if(sp.sort)arr.sort((a,b)=>(+a[sp.sort]||0)-(+b[sp.sort]||0))}}
@@ -2365,7 +2361,8 @@ function SyncCore(env){
   function fixClashes(changes,before){
     const S=SS();const ids=new Set();let n=0;
     for(const [k,c] of changes){if(c[1]===undefined)continue;const q=parse(k);if(q&&q.sp&&q.sp.n==='people'&&!before.has(q.obj))ids.add(q.key)}
-    for(const id of ids){const loc=(S.people||[]).find(x=>x&&x.id===id);if(!loc)continue;
+    const lp=new Map();if(ids.size)for(const x of (S.people||[]))if(x)lp.set(x.id,x);
+    for(const id of ids){const loc=lp.get(id);if(!loc)continue;
       const rn=R.get('people/'+enc(id)+'/name');if(rn===undefined||rn===loc.name)continue;
       let mx=0;const scan=x=>{const m=String(x).match(/(\d+)$/);if(m&&+m[1]>mx)mx=+m[1]};
       S.people.forEach(x=>scan(x.id));for(const key of cnt.keys())if(key.startsWith('people/'))scan(dec(key.slice(7)));
@@ -2382,13 +2379,13 @@ function SyncCore(env){
     const chg=(k,o,v)=>{const pv=changes.get(k);changes.set(k,[pv?pv[0]:o,v])};
     for(const [path,data] of list){
       const pref=path?path+'/':'';
-      const olds=path===''?[...R.keys()]:[...R.keys()].filter(k=>k===path||k.startsWith(pref));
+      const olds=path===''?[...R.keys()]:parse(path)?(R.has(path)?[path]:[]):[...R.keys()].filter(k=>k===path||k.startsWith(pref));
       const fresh=new Map();flat(data,path,fresh);
       for(const k of olds)if(!fresh.has(k))chg(k,R.get(k),undefined);
       for(const [k,v] of fresh){const o=R.get(k);if(o!==v)chg(k,o,v)}
       for(const k of olds)rdel(k);for(const [k,v] of fresh)rset(k,v)}
     const renamed=fixClashes(changes,before);
-    const L=flatten(SS());const ctx={objs:new Map(),specs:new Set(),by:new Map()};
+    const L=flatten(SS());const ctx={objs:new Map(),specs:new Set(),by:new Map(),ix:new Map()};
     for(const [k,c] of changes){if(initial||L.get(k)===c[0])setLocal(k,c[1],ctx)}
     finish(ctx);
     let metaOnly=!renamed;for(const k of changes.keys())if(!(k.startsWith('devices/')||k==='meta/host')){metaOnly=false;break}
@@ -2468,6 +2465,64 @@ function SyncCore(env){
   return{start,stop,sched,mergeFrom,flatten,_R:R,isOn:()=>active,isLoaded:()=>loaded,_pushNow:pushLoop,_normUrl:normUrl}
 }
 
+
+/* ===== One profile per person: levels finished, duplicates and merging ===== */
+function findById(v){v=String(v).toLowerCase();return S.people.find(x=>x.id.toLowerCase()===v)||S.people.find(x=>x.aka&&x.aka.toLowerCase().split(',').includes(v))}
+const LVR=c=>{c=String(c||'').toLowerCase();return /elem|grade|primary/.test(c)?0:/high|\bhs\b|secondary|junior|senior|\bshs\b/.test(c)?1:2};
+function levelsOf(p){const b=String(p.batch||'').split(' / '),c=String(p.course||'').split(' / ');
+  if(b.length===c.length&&b.length>1)return b.map((y,i)=>({c:c[i].trim(),b:y.trim()}));
+  return [{c:String(p.course||'').trim(),b:String(p.batch||'').trim()}]}
+function pfLv(){const box=$('pfLevels');if(!pfP){box.innerHTML='';return}
+  const lv=levelsOf(pfP).filter(x=>x.c||x.b);
+  box.innerHTML=(lv.length?'<div style="color:#cfd6e6;font-size:12px;text-align:center;margin-bottom:4px">'+(lv.length>1?'Finished':'Level')+'</div><div class="chips">'+lv.map(x=>'<span class="chip">'+esc(x.c||'Level not set')+(x.b?'<small>'+esc(x.b)+'</small>':'')+'</span>').join('')+'</div>':'')+
+    (pfP.aka?'<div style="color:#cfd6e6;font-size:12px;text-align:center;margin-bottom:8px">Earlier IDs that still scan to this profile: '+esc(pfP.aka.split(',').join(', '))+'</div>':'')}
+function mergePeople(ids){
+  const ps=ids.map(id=>S.people.find(x=>x.id===id)).filter(Boolean);if(ps.length<2)return null;
+  const act=p=>(p.won?4:0)+(p.spun?2:0)+(p.checkedIn?1:0);
+  ps.sort((a,b)=>act(b)-act(a)||(a.id<b.id?-1:1));
+  const k=ps[0],rest=ps.slice(1),seen=new Set(),pairs=[];
+  [].concat(...ps.map(levelsOf)).forEach(x=>{const key=(x.c+'|'+x.b).toLowerCase();if(!seen.has(key)&&(x.c||x.b)){seen.add(key);pairs.push(x)}});
+  pairs.sort((a,b)=>LVR(a.c)-LVR(b.c)||String(a.b).localeCompare(String(b.b)));
+  const was=new Set(k.was?k.was.split('\n'):[]),aka=new Set(k.aka?k.aka.split(','):[]);ps.forEach(p=>was.add(pk(p)));
+  rest.forEach(o=>{
+    aka.add(o.id);if(o.aka)o.aka.split(',').forEach(a=>aka.add(a));if(o.was)o.was.split('\n').forEach(a=>was.add(a));
+    if(!k.contact&&o.contact)k.contact=o.contact;if(!k.ticket&&o.ticket)k.ticket=o.ticket;if(!k.photo&&o.photo)k.photo=o.photo;
+    if(o.remote)k.remote=true;if(o.checkedIn&&(!k.checkedIn||o.checkedIn<k.checkedIn))k.checkedIn=o.checkedIn;
+    if(o.won)k.won=true;if(o.spun&&!k.spun){k.spun=o.spun;k.door=o.door||''}
+    S.draws.forEach(d=>{if(d.id===o.id)d.id=k.id});
+    ((S.door&&S.door.log)||[]).forEach(e=>{if(e.pid===o.id)e.pid=k.id});
+    (S.prizes||[]).forEach(z=>{if(z.winner&&z.winner.id===o.id)z.winner.id=k.id});
+    if(lastReg===o.id)lastReg=k.id;
+    S.people.splice(S.people.indexOf(o),1)});
+  k.batch=pairs.map(x=>x.b).join(' / ');k.course=pairs.map(x=>x.c).join(' / ');
+  k.aka=[...aka].join(',');k.was=[...was].join('\n');delete k.nodup;KS=null;SC=null;save();return k}
+const nmBase=n=>String(n||'').toLowerCase().replace(/\./g,'').replace(/[^a-z\u00f1, ]/g,'').replace(/\s+/g,' ').trim();
+const nmMI=n=>{const m=nmBase(n).match(/ ([a-z\u00f1])$/);return m?m[1]:''};
+const nmKey=n=>nmBase(n).replace(/ [a-z\u00f1]$/,'');
+let dupMap=new Map();
+function dupGroups(){
+  const by=new Map();S.people.forEach(p=>{if(p.id&&/^AH-/.test(p.id)){const k=nmKey(p.name);if(!k||k.indexOf(',')<0)return;(by.get(k)||by.set(k,[]).get(k)).push(p)}});
+  const out=[];by.forEach((arr,k)=>{if(arr.length<2)return;
+    const mis=new Set(arr.map(p=>nmMI(p.name)).filter(Boolean));
+    const sets=mis.size<=1?[arr]:[...mis].map(m=>arr.filter(p=>nmMI(p.name)===m));
+    sets.forEach((g,i)=>{if(g.length<2||g.every(p=>p.nodup))return;out.push({key:k+'|'+i,list:g})})});
+  return out}
+function renderDups(){
+  const q=$('dupQ').value.trim().toLowerCase(),f=$('dupF').value;
+  let gs=dupGroups().filter(g=>{const lv=new Set(g.list.map(p=>LVR(p.course)));return f==='x'?lv.size>1:lv.size===1});
+  if(q)gs=gs.filter(g=>g.list.some(p=>p.name.toLowerCase().includes(q)));
+  gs.sort((a,b)=>a.key<b.key?-1:1);dupMap=new Map(gs.map(g=>[g.key,g]));
+  $('dupCount').textContent=gs.length?gs.length+' possible '+(gs.length===1?'match':'matches')+(gs.length>30?'. Showing the first 30; searching a name narrows the list.':'.'):'No matches to review.';
+  $('dupList').innerHTML=gs.slice(0,30).map(g=>{const st=p=>p.won?'Raffle winner':p.checkedIn?'Present':p.remote?'Ticket only':'Not yet arrived';
+    return '<div class="dupg" data-k="'+esc(g.key)+'"><b>'+esc(disp(g.list[0].name))+'</b><table>'+g.list.map(p=>'<tr><td><input type="checkbox" checked data-id="'+p.id+'" aria-label="Include '+p.id+'"></td><td>'+p.id+'</td><td>'+esc(p.batch)+'</td><td>'+esc(p.course)+'</td><td>'+st(p)+'</td></tr>').join('')+'</table><div class="row"><button class="b gold sm" data-merge="1">Combine checked into one profile</button><button class="b ghost sm" data-no="1">Not the same person</button></div></div>'}).join('')}
+$('dupBox').addEventListener('toggle',()=>{if($('dupBox').open)renderDups()});
+$('dupQ').oninput=renderDups;$('dupF').onchange=renderDups;
+$('dupList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const box=e.target.closest('.dupg'),g=dupMap.get(box.dataset.k);if(!g)return;
+  if(b.dataset.no){g.list.forEach(p=>p.nodup=true);save();renderDups();return}
+  if(b.dataset.merge){const ids=[...box.querySelectorAll('input:checked')].map(i=>i.dataset.id);if(ids.length<2){alert('Check at least two entries to combine.');return}
+    const names=g.list.filter(p=>ids.includes(p.id));
+    if(!confirm('Combine '+ids.length+' entries for '+disp(names[0].name)+' into one profile? The other IDs will scan to the combined profile.'))return;
+    const k=mergePeople(ids);renderDups();render();if(k)note($('dupCount'),'Combined. One profile: '+k.id+'. Other IDs now scan to it.')}};
 
 /* ===== Two-device sync: wiring ===== */
 const SYNC_KEY='hc_sync_v1';
