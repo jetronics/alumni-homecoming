@@ -27,7 +27,8 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td
 #wheel{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
 .who2{font:700 clamp(26px,4vw,40px)/1.1 Georgia,serif;color:var(--navy);margin-bottom:2px}
 #dRes{font-size:21px}
-.lockmsg{background:#fff4e0;border:1px solid #f0cf8e;color:#7a5200;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}[data-gate].locked>*:not(.lockmsg){opacity:.45;pointer-events:none;user-select:none}.devrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.devrow .nm{font-weight:700;min-width:150px}.devrow label{display:inline-flex;gap:5px;align-items:center;margin:0;font-weight:600;color:var(--ink)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#98a2b3}.dot.on{background:#16734b}.badge{display:inline-block;background:var(--gold2);color:#5b4300;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 10px}.chip{background:#fff;color:var(--navy);border-radius:999px;padding:5px 13px;font-weight:700;font-size:13px;box-shadow:0 2px 6px #0002}.chip small{color:var(--mute);font-weight:600;margin-left:6px}.dupg{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}.dupg table{margin:6px 0}.dupg td{padding:5px 8px}</style>
+.lockmsg{background:#fff4e0;border:1px solid #f0cf8e;color:#7a5200;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}[data-gate].locked>*:not(.lockmsg){opacity:.45;pointer-events:none;user-select:none}.devrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.devrow .nm{font-weight:700;min-width:150px}.devrow label{display:inline-flex;gap:5px;align-items:center;margin:0;font-weight:600;color:var(--ink)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#98a2b3}.dot.on{background:#16734b}.badge{display:inline-block;background:var(--gold2);color:#5b4300;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 10px}.chip{background:#fff;color:var(--navy);border-radius:999px;padding:5px 13px;font-weight:700;font-size:13px;box-shadow:0 2px 6px #0002}.chip small{color:var(--mute);font-weight:600;margin-left:6px}.dupg{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}.dupg table{margin:6px 0}.dupg td{padding:5px 8px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.kpi{border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:12px;color:var(--mute)}.kpi b{display:block;font-size:26px;line-height:1.2;color:var(--navy);font-variant-numeric:tabular-nums}.kpi.main{background:var(--navy);color:#dce5ff;border-color:var(--navy)}.kpi.main b{color:var(--gold2)}.bar{height:9px;border-radius:9px;background:var(--gold);min-width:0}.barc{width:35%;min-width:70px}tr.tot td{font-weight:750;background:#f7f8fc}
+</style>
 </head>
 <body>
 <header>
@@ -46,6 +47,7 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td
   <button data-t="dor">Door prizes</button>
   <button data-t="raf">Raffle</button>
   <button data-t="awd">Awards</button>
+  <button data-t="sum">Summary</button>
   <button data-t="log">Data</button>
 </nav>
 <main>
@@ -233,6 +235,22 @@ table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td
     <datalist id="plist"></datalist>
   </div>
   <div class="card"><h2>Award winners</h2><div id="awdList"></div></div>
+</section>
+
+<section id="sum">
+  <div class="card">
+    <h2>Attendance summary</h2>
+    <div class="kpis" id="smKpi"></div>
+    <div class="ban ok" id="smTop" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:12px"><button class="b gold" id="smXlsx">Download summary and attendance (Excel)</button></div>
+    <div class="msg" id="smMsg"></div>
+  </div>
+  <div class="card"><h2>Attendance by batch</h2><p>Ranked by number of attendees. Turnout is attendees out of those on the list for that batch. A person with more than one batch is counted once, under the highest level.</p><div id="smBatch"></div></div>
+  <div class="card"><h2>By school level</h2><div id="smLevel"></div></div>
+  <div class="card"><h2>Top courses attending</h2><div id="smCourse"></div></div>
+  <div class="card"><h2>Arrivals by hour</h2><div id="smHour"></div></div>
+  <div class="card"><h2>Door prizes and raffle</h2><div class="kpis" id="smPrize"></div></div>
+  <div class="card"><h2>Special awards</h2><div id="smAward"></div></div>
 </section>
 
 <section id="log">
@@ -1955,6 +1973,7 @@ $('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
   if(t==='reg')renderAtt();
   if(t==='dor')renderDoor();
+  if(t==='sum')renderSummary();
   if(t==='chk')$('q').focus();if(t==='prf'){renderProf();$('pq').focus()}};
 function reg(checkIn){
   const r=addPerson({name:$('fName').value,batch:$('fBatch').value,course:$('fCourse').value,contact:$('fContact').value},checkIn);
@@ -2211,7 +2230,7 @@ async function docxRows(buf){
     if(el.localName==='tbl')kids(el,'tr').forEach(tr=>rows.push(Array.from(tr.children).filter(c=>c.localName==='tc').map(tc=>kids(tc,'p').map(ptxt).join(' ').trim())));
     else if(el.localName==='p'){const t=ptxt(el).trim();if(t)rows.push(t.includes('\t')?t.split('\t').map(v=>v.trim()):parseCSV(t)[0]||[t])}});
   return rows.filter(r=>r.some(v=>v))}
-function textRows(t){t=t.replace(/^﻿/,'');
+function textRows(t){t=t.replace(/^/,'');
   if(t.includes('\t'))return t.split(/\r\n|\n|\r/).map(l=>l.split('\t').map(v=>v.trim())).filter(r=>r.some(v=>v));
   return parseCSV(t).map(r=>r.map(v=>v.trim()))}
 function importTickets(rows){
@@ -2247,43 +2266,104 @@ function renderTix(){
 /* Attendance export (Excel .xlsx and CSV) */
 const xe=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
 const colL=i=>{let t='';for(i++;i>0;i=Math.floor((i-1)/26))t=String.fromCharCode(65+(i-1)%26)+t;return t};
-function makeXlsx(head,rows,sheet){
-  const enc=new TextEncoder(),all=[head,...rows],nc=head.length;
-  const sd=all.map((r,ri)=>'<row r="'+(ri+1)+'">'+r.map((v,ci)=>'<c r="'+colL(ci)+(ri+1)+'" t="inlineStr"'+(ri===0?' s="1"':'')+'><is><t xml:space="preserve">'+xe(v)+'</t></is></c>').join('')+'</row>').join('');
-  const widths=head.map((h,ci)=>Math.min(45,Math.max(String(h).length,...rows.map(r=>String(r[ci]??'').length))+3));
+const XML='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',OX='http://schemas.openxmlformats.org/';
+function makeBook(sheets){
+  const enc=new TextEncoder();
+  const sheetXml=sh=>{
+    const all=[sh.head,...sh.rows],bold=new Set([0,...(sh.bold||[]).map(i=>i+1)]);
+    const sd=all.map((r,ri)=>'<row r="'+(ri+1)+'">'+r.map((v,ci)=>{const at=' r="'+colL(ci)+(ri+1)+'"'+(bold.has(ri)?' s="1"':'');
+      return typeof v==='number'?'<c'+at+'><v>'+v+'</v></c>':'<c'+at+' t="inlineStr"><is><t xml:space="preserve">'+xe(v)+'</t></is></c>'}).join('')+'</row>').join('');
+    const cols=sh.head.map((h,ci)=>{const w=all.reduce((m,r)=>Math.max(m,String(r[ci]??'').length),0);return '<col min="'+(ci+1)+'" max="'+(ci+1)+'" width="'+Math.min(45,w+3)+'" customWidth="1"/>'}).join('');
+    return XML+'<worksheet xmlns="'+OX+'spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+cols+'</cols><sheetData>'+sd+'</sheetData></worksheet>'};
+  const ct='application/vnd.openxmlformats-officedocument.spreadsheetml.',rt=OX+'officeDocument/2006/relationships/';
   const files={
-    '[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
-    '_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
-    'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+xe(sheet)+'" sheetId="1" r:id="rId1"/></sheets></workbook>',
-    'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
-    'xl/styles.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>',
-    'xl/worksheets/sheet1.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+sd+'</sheetData></worksheet>'};
+    '[Content_Types].xml':XML+'<Types xmlns="'+OX+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+ct+'sheet.main+xml"/>'+sheets.map((x,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+ct+'worksheet+xml"/>').join('')+'<Override PartName="/xl/styles.xml" ContentType="'+ct+'styles+xml"/></Types>',
+    '_rels/.rels':XML+'<Relationships xmlns="'+OX+'package/2006/relationships"><Relationship Id="rId1" Type="'+rt+'officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':XML+'<workbook xmlns="'+OX+'spreadsheetml/2006/main" xmlns:r="'+OX+'officeDocument/2006/relationships"><sheets>'+sheets.map((x,i)=>'<sheet name="'+xe(x.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':XML+'<Relationships xmlns="'+OX+'package/2006/relationships">'+sheets.map((x,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rt+'worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="'+rt+'styles" Target="styles.xml"/></Relationships>',
+    'xl/styles.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'};
+  sheets.forEach((sh,i)=>files['xl/worksheets/sheet'+(i+1)+'.xml']=sheetXml(sh));
   const b=makeZip(Object.entries(files).map(([name,t])=>({name,data:enc.encode(t)})));
-  return new Blob([b],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+  return new Blob([b],{type:ct+'sheet'})}
 function dlBlob(name,b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}
 const attType=p=>p.id.startsWith('GT-')?'Guest (non-alumni)':'Alumni';
 const attTime=t=>t?new Date(t).toLocaleString([], {year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+/* ===== Batch statistics ===== */
+const NOBATCH='No batch',GUESTS='Guests (non-alumni)';
+function mainLevel(p){const l=levelsOf(p).filter(x=>x.c||x.b);return l[l.length-1]||{c:'',b:''}}
+function batchOf(p){if(p.id.startsWith('GT-'))return GUESTS;return mainLevel(p).b.replace(/^(batch|class( of)?)\s+/i,'').replace(/\s+/g,' ').trim()||NOBATCH}
+const isRanked=b=>b!==NOBATCH&&b!==GUESTS;
+const byBatchName=(a,b)=>(isRanked(b)-isRanked(a))||a.localeCompare(b,undefined,{numeric:true});
+const pct=(n,d)=>d?Math.round(n*1000/d)/10+'%':'0%';
+function batchStats(){
+  const m=new Map();
+  S.people.forEach(p=>{const k=batchOf(p),key=k.toLowerCase();let z=m.get(key);if(!z)m.set(key,z={batch:k,reg:0,att:0,list:[]});z.reg++;if(p.checkedIn)z.att++;z.list.push(p)});
+  const rows=[...m.values()].sort((a,b)=>(isRanked(b.batch)-isRanked(a.batch))||b.att-a.att||byBatchName(a.batch,b.batch));
+  let rank=0,prev=null,n=0;
+  rows.forEach(z=>{z.rank='';if(isRanked(z.batch)&&z.att){n++;if(z.att!==prev){rank=n;prev=z.att}z.rank=rank}});
+  const att=rows.reduce((t,z)=>t+z.att,0);
+  return {rows,att,reg:S.people.length,top:rows.filter(z=>z.rank===1)}}
+const topText=st=>st.top.length?(st.top.length>1?'Tie for most participants: ':'Most participants: ')+st.top.map(z=>'Batch '+z.batch).join(', ')+' with '+st.top[0].att+' attendee'+(st.top[0].att===1?'':'s')+(st.top.length>1?' each':'')+'.':'No alumni with a batch is checked in yet.';
+function summarySheet(){
+  const st=batchStats();
+  const rows=st.rows.map(z=>[z.rank,z.batch,z.att,z.reg,pct(z.att,z.reg),pct(z.att,st.att)]);
+  rows.push(['','GRAND TOTAL',st.att,st.reg,pct(st.att,st.reg),pct(st.att,st.att)]);
+  const bold=[rows.length-1];rows.push(['','','','','','']);rows.push(['',topText(st),'','','','']);bold.push(rows.length-1);
+  return {name:'Batch Summary',head:['Rank','Batch','Attendees','On the list','Turnout','Share of attendees'],rows,bold}}
 function attData(all){
-  const list=sortedPeople().filter(p=>all||p.checkedIn);
-  const head=all?['No.','ID','Name','Batch','Course','Contact','Type','Status','Door prize','Time in']:['No.','ID','Name','Batch','Course','Contact','Type','Door prize','Time in'];
-  const rows=list.map((p,i)=>{const base=[i+1,p.id,disp(p.name),p.batch,p.course,p.contact,attType(p)];
-    return all?[...base,p.checkedIn?'Present':p.remote?'Ticket only (not attending)':'Absent',doorTxt(p),attTime(p.checkedIn)]:[...base,doorTxt(p),attTime(p.checkedIn)]});
-  return {head,rows}}
+  const head=['No.','ID','Name','Batch','Course','Contact','Type',...(all?['Status']:[]),'Door prize','Time in'];
+  const groups=batchStats().rows.slice().sort((a,b)=>byBatchName(a.batch,b.batch));
+  const rows=[],bold=[],blank=()=>head.map(()=>'');
+  const line=(label,v)=>{const r=blank();r[2]=label;r[3]=v;bold.push(rows.length);rows.push(r)};
+  let count=0,present=0;
+  groups.forEach(g=>{
+    const list=g.list.filter(p=>all||p.checkedIn).sort((a,b)=>coll.compare(a.name,b.name));if(!list.length)return;
+    const label=isRanked(g.batch)?'Batch '+g.batch:g.batch,h=blank();h[0]=label;bold.push(rows.length);rows.push(h);
+    list.forEach((p,i)=>rows.push([i+1,p.id,disp(p.name),p.batch,p.course,p.contact,attType(p),...(all?[p.checkedIn?'Present':p.remote?'Ticket only (not attending)':'Absent']:[]),doorTxt(p),attTime(p.checkedIn)]));
+    count+=list.length;present+=g.att;
+    line('Total attendees, '+label,g.att);if(all)line('Total on the list, '+label,g.reg);
+    rows.push(blank())});
+  line('GRAND TOTAL ATTENDEES',present);if(all)line('GRAND TOTAL ON THE LIST',count);
+  return {head,rows,bold,count}}
 function attStamp(){const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
-function attGo(kind){
-  const all=kind==='all',{head,rows}=attData(all);
-  if(!rows.length){note($('attMsg'),'No one is checked in yet.',1);return}
+function attGo(kind,msg){
+  const all=kind==='all',d=attData(all);msg=msg||$('attMsg');
+  if(!d.count){note(msg,'No one is checked in yet.',1);return}
   const base=(all?'Full_List_':'Attendance_List_')+attStamp();
-  if(kind==='csv')dl(base+'.csv',csv(head,rows),'text/csv');
-  else dlBlob(base+'.xlsx',makeXlsx(head,rows,all?'Full list':'Attendance'));
-  note($('attMsg'),rows.length+' '+(all?'people':'attendees')+' exported.')}
+  if(kind==='csv')dl(base+'.csv',csv(d.head,d.rows),'text/csv');
+  else dlBlob(base+'.xlsx',makeBook([summarySheet(),{name:all?'Full list by batch':'Attendance by batch',head:d.head,rows:d.rows,bold:d.bold}]));
+  note(msg,d.count+' '+(all?'people':'attendees')+' exported, grouped by batch.')}
+/* ===== Summary tab ===== */
+const kpi=(v,l,main)=>'<div class="kpi'+(main?' main':'')+'"><b>'+esc(v)+'</b>'+esc(l)+'</div>';
+function barTable(head,rows,val,total){
+  if(!rows.length)return '<div class="empty">Nothing to show yet.</div>';
+  const max=Math.max(1,...rows.map(val));
+  return '<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'<th></th></tr>'+rows.map(r=>'<tr>'+r.cells.map(c=>'<td>'+esc(c)+'</td>').join('')+'<td class="barc"><div class="bar" style="width:'+(val(r)*100/max)+'%"></div></td></tr>').join('')+
+    (total?'<tr class="tot">'+total.map(c=>'<td>'+esc(c)+'</td>').join('')+'<td></td></tr>':'')+'</table>'}
+function renderSummary(){
+  const st=batchStats(),inL=S.people.filter(p=>p.checkedIn),guests=inL.filter(p=>p.id.startsWith('GT-')).length;
+  const ticket=S.people.filter(p=>p.remote&&!p.checkedIn).length;
+  $('smKpi').innerHTML=kpi(st.att,'Grand total participants',1)+kpi(st.att-guests,'Alumni attended')+kpi(guests,'Guests attended')+kpi(st.reg,'On the list')+kpi(pct(st.att,st.reg),'Turnout')+kpi(st.reg-st.att-ticket,'Not yet arrived')+kpi(ticket,'Ticket only, not attending')+kpi(st.rows.filter(z=>isRanked(z.batch)&&z.att).length,'Batches represented');
+  $('smTop').textContent=topText(st);
+  $('smBatch').innerHTML=barTable(['Rank','Batch','Attendees','On list','Turnout','Share'],st.rows.map(z=>({n:z.att,cells:[z.rank,z.batch,z.att,z.reg,pct(z.att,z.reg),pct(z.att,st.att)]})),r=>r.n,st.reg?['','Grand total',st.att,st.reg,pct(st.att,st.reg),pct(st.att,st.att)]:null);
+  const count=(list,key)=>{const m=new Map();list.forEach(p=>{const k=key(p),x=k.toLowerCase(),z=m.get(x)||{k,n:0};z.n++;m.set(x,z)});return [...m.values()].sort((a,b)=>b.n-a.n)};
+  const rowsOf=l=>l.map(z=>({n:z.n,cells:[z.k,z.n,pct(z.n,st.att)]}));
+  const level=p=>{if(p.id.startsWith('GT-'))return GUESTS;const c=mainLevel(p).c;return c?['Elementary','High school','College and others'][LVR(c)]:'Level not set'};
+  $('smLevel').innerHTML=barTable(['Level','Attendees','Share'],rowsOf(count(inL,level)),r=>r.n);
+  $('smCourse').innerHTML=barTable(['Course','Attendees','Share'],rowsOf(count(inL.filter(p=>!p.id.startsWith('GT-')),p=>mainLevel(p).c||'Course not set').slice(0,10)),r=>r.n);
+  const hr=new Map();inL.slice().sort((a,b)=>a.checkedIn-b.checkedIn).forEach(p=>{const d=new Date(p.checkedIn);d.setMinutes(0,0,0);hr.set(d.getTime(),(hr.get(d.getTime())||0)+1)});
+  $('smHour').innerHTML=barTable(['Hour','Check-ins'],[...hr].map(([t,n])=>({n,cells:[new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric'}),n]})),r=>r.n);
+  const d=door(),won=d.log.filter(e=>e.prize);
+  $('smPrize').innerHTML=kpi(d.log.length,'Door prize spins')+kpi(won.length,'Door prizes won')+kpi(won.filter(e=>e.claimed).length,'Door prizes claimed')+kpi(dStockTotal(),'Door prize pieces left')+kpi(S.draws.filter(x=>x.status==='Won').length,'Raffle winners')+kpi(S.prizes.filter(z=>!z.winner).length,'Raffle prizes left')+kpi(pool().length,'Still in raffle pool');
+  $('smAward').innerHTML=S.awards.length?'<table><tr><th>Award</th><th>Winner</th></tr>'+S.awards.map(z=>'<tr><td>'+esc(z.title)+'</td><td>'+esc(z.name||'Not yet chosen')+'</td></tr>').join('')+'</table>':'<div class="empty">No awards yet.</div>'}
+$('smXlsx').onclick=()=>attGo('xlsx',$('smMsg'));
 $('attXlsx').onclick=()=>attGo('xlsx');$('attCsv').onclick=()=>attGo('csv');$('attAll').onclick=()=>attGo('all');
 function renderAtt(){const n=S.people.filter(p=>p.checkedIn).length;$('attCount').textContent=n+' checked in so far, out of '+S.people.length+' registered.'}
 function render(){
   renderTix();renderAtt();
   $('sReg').textContent=S.people.length;$('sIn').textContent=S.people.filter(p=>p.checkedIn).length;
   $('sPool').textContent=pool().length;$('sWon').textContent=S.people.filter(p=>p.won).length;
-  renderChk();renderPrizes();renderDraws();renderAwards();if($('prf').classList.contains('on'))renderProf();if($('dor').classList.contains('on'))renderDoor();if(document.activeElement!==$('cfgTitle'))$('cfgTitle').value=cfg().title}
+  renderChk();renderPrizes();renderDraws();renderAwards();if($('prf').classList.contains('on'))renderProf();if($('dor').classList.contains('on'))renderDoor();if($('sum').classList.contains('on'))renderSummary();if(document.activeElement!==$('cfgTitle'))$('cfgTitle').value=cfg().title}
 /* ===== Live sync between devices (Firebase Realtime Database, REST + streaming) ===== */
 function SyncCore(env){
   const J='\u0001j:';
